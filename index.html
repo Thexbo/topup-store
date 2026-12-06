@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TopUp Store : commandes de recharges pour Free Fire, eFootball, PUBG Mobile, Mobile Legends et autres jeux.">
+  <meta name="theme-color" content="#0756c9">
+  <title>TopUp Store | Recharges de jeux</title>
+  <style>
+    :root{--blue:#0756c9;--blue2:#0d79ed;--ink:#12233d;--muted:#64748b;--line:#e4edf8;--bg:#f4f8ff;--white:#fff}
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+    header{background:linear-gradient(125deg,#0645a8,#0878ec);color:white;padding:22px 18px 34px}
+    .wrap{max-width:1000px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{font-size:1.25rem;font-weight:850;letter-spacing:.2px}.pill{font-size:.78rem;background:#ffffff22;border:1px solid #ffffff55;padding:7px 11px;border-radius:99px}
+    .hero{padding:30px 0 6px}.hero h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:0 0 12px}.hero p{max-width:580px;margin:0;color:#e5f1ff}
+    main{padding:0 16px 36px}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:-18px;box-shadow:0 14px 35px #183b6b12}
+    h2{font-size:1.2rem;margin:0 0 16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    label{display:block;font-size:.9rem;font-weight:700;margin-bottom:7px}
+    input,select{width:100%;border:1px solid #d6e2f1;border-radius:12px;padding:13px 12px;font:inherit;color:var(--ink);background:white;outline:none}
+    input:focus,select:focus{border-color:var(--blue2);box-shadow:0 0 0 3px #0d79ed18}
+    .field{margin-bottom:14px}.price{margin:4px 0 16px;padding:16px;border-radius:14px;background:#edf5ff;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .price small{color:var(--muted)}.amount{font-size:1.55rem;font-weight:850;color:var(--blue)}
+    button{border:0;border-radius:12px;padding:14px 18px;background:var(--blue);color:white;font:inherit;font-weight:750;width:100%;cursor:pointer}
+    button:hover{background:#0647a8}.hint{font-size:.82rem;color:var(--muted);line-height:1.5}
+    .notice{margin-top:16px;border:1px solid #f3d69b;background:#fff9e9;color:#765014;padding:13px;border-radius:12px;font-size:.86rem;line-height:1.5}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.step{background:white;border:1px solid var(--line);border-radius:14px;padding:14px}.step b{display:block;margin-bottom:5px}.step span{font-size:.84rem;color:var(--muted)}
+    footer{text-align:center;padding:22px 16px 34px;color:var(--muted);font-size:.82rem}
+    @media(max-width:620px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.panel{padding:17px}.hero{padding-top:25px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top"><div class="brand">🔵 TOPUP STORE</div><div class="pill">Recharges de jeux</div></div>
+    <div class="hero">
+      <h1>Recharge ton jeu<br>en toute simplicité.</h1>
+      <p>Choisis ton jeu et ton pack, indique ton identifiant de joueur et envoie ta demande de commande.</p>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="panel">
+    <h2>Créer une commande</h2>
+    <form id="orderForm">
+      <div class="grid">
+        <div class="field">
+          <label for="game">Jeu</label>
+          <select id="game" required>
+            <option value="Free Fire">Free Fire</option>
+            <option value="eFootball">eFootball</option>
+            <option value="PUBG Mobile">PUBG Mobile</option>
+            <option value="Mobile Legends">Mobile Legends</option>
+            <option value="Autres jeux">Autres jeux</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pack">Pack</label>
+          <select id="pack" required></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="playerId">ID du joueur</label>
+        <input id="playerId" type="text" maxlength="40" placeholder="Entre ton ID de joueur" required>
+      </div>
+      <div class="field">
+        <label for="payment">Moyen de paiement</label>
+        <select id="payment" required>
+          <option value="MonCash">MonCash</option>
+          <option value="NatCash">NatCash</option>
+        </select>
+      </div>
+      <div class="price">
+        <div><small>Prix indicatif de la commande</small><div class="hint">En gourdes haïtiennes (HTG)</div></div>
+        <div class="amount" id="price">165 HTG</div>
+      </div>
+      <button type="submit">Envoyer ma demande</button>
+      <p class="hint" style="margin:12px 0 0">Le bouton prépare une demande WhatsApp. Le paiement et la recharge doivent être vérifiés avant toute confirmation.</p>
+    </form>
+    <div class="notice"><b>Important :</b> ne saisis jamais ton mot de passe de jeu, ton code PIN MonCash/NatCash ou un code reçu par SMS. Seul ton ID de joueur est demandé. Les tarifs sont indicatifs et doivent être confirmés avant paiement.</div>
+  </section>
+  <section class="steps" aria-label="Étapes de commande">
+    <div class="step"><b>1. Choisis ton pack</b><span>Sélectionne ton jeu et la quantité souhaitée.</span></div>
+    <div class="step"><b>2. Envoie ta demande</b><span>La demande est transmise au service client pour vérification.</span></div>
+    <div class="step"><b>3. Attends la confirmation</b><span>La recharge n'est confirmée qu'après validation du paiement et du fournisseur.</span></div>
+  </section>
+</main>
+<footer>© <span id="year"></span> TopUp Store · Service de commande de recharges de jeux</footer>
+<script>
+const offers = {
+  "Free Fire": [
+    ["110 diamants",165],["341 diamants",500],["572 diamants",825],
+    ["1 166 diamants",1700],["2 398 diamants",3100],["6 160 diamants",8000]
+  ],
+  "eFootball": [
+    ["130 pièces",220],["300 pièces",555],["550 pièces",886],["750 pièces",1275],
+    ["1 040 pièces",1630],["2 130 pièces",3330],["3 250 pièces",5000],
+    ["5 700 pièces",8250],["12 800 pièces",17400]
+  ],
+  "PUBG Mobile": [
+    ["60 UC",175],["325 UC",925],["660 UC",1700],["1 800 UC",4200],
+    ["3 850 UC",8925],["8 100 UC",17000]
+  ],
+  "Mobile Legends": [
+    ["Recharge de diamants (pack à confirmer)",330]
+  ],
+  "Autres jeux": [
+    ["Roblox - 40 Robux",96],["Roblox - 80 Robux",195],["Roblox - 400 Robux",925],
+    ["Roblox - 800 Robux",1800],["Roblox - 1 200 Robux",3100],
+    ["Dream League Soccer - 90 diamants",360],
+    ["Dream League Soccer - 400 diamants",1440],
+    ["Blood Strike - 56 Gold",100],["Blood Strike - 116 Gold",175],
+    ["Blood Strike - 352 Gold",525]
+  ]
+};
+const game = document.getElementById("game");
+const pack = document.getElementById("pack");
+const price = document.getElementById("price");
+function refreshPacks(){
+  pack.innerHTML = "";
+  offers[game.value].forEach((item,i)=>{
+    const option=document.createElement("option");
+    option.value=String(i); option.textContent=item[0]; pack.appendChild(option);
+  });
+  refreshPrice();
+}
+function refreshPrice(){
+  const item=offers[game.value][Number(pack.value)||0];
+  price.textContent=item[1].toLocaleString("fr-FR")+" HTG";
+}
+game.addEventListener("change",refreshPacks);
+pack.addEventListener("change",refreshPrice);
+document.getElementById("orderForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  const id=document.getElementById("playerId").value.trim();
+  if(!id){alert("Entre ton ID de joueur.");return;}
+  const selected=offers[game.value][Number(pack.value)];
+  const message =
+    "Bonjour TopUp Store, je souhaite passer une commande.%0A"+
+    "Jeu : "+encodeURIComponent(game.value)+"%0A"+
+    "Pack : "+encodeURIComponent(selected[0])+"%0A"+
+    "ID joueur : "+encodeURIComponent(id)+"%0A"+
+    "Prix indicatif : "+encodeURIComponent(selected[1]+" HTG")+"%0A"+
+    "Paiement : "+encodeURIComponent(document.getElementById("payment").value);
+  const whatsappNumber="509XXXXXXXX"; // Remplacer par le numéro WhatsApp professionnel autorisé.
+  if(whatsappNumber.includes("X")){
+    alert("Le site est prêt, mais le numéro WhatsApp du service client doit encore être ajouté par l'adulte responsable.");
+    return;
+  }
+  window.open("https://wa.me/"+whatsappNumber+"?text="+message,"_blank","noopener");
+});
+document.getElementById("year").textContent=new Date().getFullYear();
+refreshPacks();
+</script>
+</body>
+</html>
